@@ -502,6 +502,7 @@ end
 # ── Interface ─────────────────────────────────────────────────────────────────
 
 AbstractMultiscaleTransforms.supports_streaming(::NSSurfacelet) = true
+AbstractMultiscaleTransforms.preserves_real(::Union{NSSurfacelet, Surfacelet}) = true
 
 _check_volume(dims::Dims{3}) = dims
 _check_volume(dims::Dims) = throw(ArgumentError("the surfacelet transforms take volumes (three axes), got size $(dims)"))
