@@ -27,21 +27,11 @@ denoising and compressed-sensing reconstruction.
 
 ## Installation
 
-Surfacelets.jl and its dependencies MultiscaleFilterBanks.jl and
-AbstractMultiscaleTransforms.jl are not registered yet. Clone the three repositories
-side by side and develop them into your environment:
-
-```bash
-git clone https://github.com/hakkelt/AbstractMultiscaleTransforms.jl AbstractMultiscaleTransforms
-git clone https://github.com/hakkelt/MultiscaleFilterBanks.jl MultiscaleFilterBanks
-git clone https://github.com/hakkelt/Surfacelets.jl Surfacelets
-```
+Surfacelets.jl is registered in the General registry:
 
 ```julia
 using Pkg
-Pkg.develop([PackageSpec(path = "AbstractMultiscaleTransforms"),
-             PackageSpec(path = "MultiscaleFilterBanks"),
-             PackageSpec(path = "Surfacelets")])
+Pkg.add("Surfacelets")
 ```
 
 ## Example

@@ -120,11 +120,6 @@ All generated output (test runs, coverage, benchmark JSON, profiles) goes under
 
 Build the documentation with `julia --threads=2 --project=docs docs/make.jl`.
 
-**First checkout**: `AbstractMultiscaleTransforms.jl` and `MultiscaleFilterBanks.jl`
-are expected as sibling checkouts. MTB comes in through `[sources]`; for MFB run
-`julia --project=. dev/bootstrap.jl` once, which `Pkg.develop`s it into every
-environment of the workspace.
-
 ---
 
 ## Design Decisions
