@@ -95,7 +95,9 @@ end
         else
             @test one.tasks == 1 && one.pfwd[1] === one.pfwd[2]
         end
-        @test analyze(one, x) == c
+        # The serial workspace runs its own FFTW plans, which need not agree with
+        # the threaded workspace's to the last bit on every platform.
+        @test analyze(one, x) ≈ c rtol = 1.0e-12
         @test_throws "tasks must be ≥ 1" make_workspace(t, x; tasks = 0)
         @test_throws "tasks must be ≥ 1" make_workspace(t, Td, dims; tasks = 0)
         # tune is accepted and changes nothing; prewarm leaves no state behind.
