@@ -10,7 +10,7 @@ on:
         default: "3"
 
 permissions:
-  actions: read
+  actions: write
   checks: read
   contents: write
   deployments: read
@@ -31,4 +31,18 @@ jobs:
       - uses: JuliaRegistries/TagBot@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          ssh: ${{ secrets.DOCUMENTER_KEY }}
+      # A tag that TagBot pushes with GITHUB_TOKEN starts no workflow, so the
+      # Documentation workflow never sees it; a workflow_dispatch event is exempt
+      # from that rule. Build the docs of every release created in the last 15
+      # minutes (Documenter deploys a dispatched tag build as that version).
+      - name: Build the docs of new releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release list --limit 10 --json tagName,createdAt \
+            --jq '.[] | select(.createdAt > (now - 900 | todate)) | .tagName' |
+          while read -r tag; do
+            echo "Dispatching the Documentation workflow for $tag"
+            gh workflow run documentation.yml --ref "$tag"
+          done
