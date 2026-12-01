@@ -46,6 +46,10 @@ jobs:
       - uses: julia-actions/cache@v3
 
       - uses: julia-actions/julia-runtest@v1
+        with:
+          # JET releases drop old Julia versions, so the newest compatible JET
+          # cannot install on the LTS.
+          force_latest_compatible_version: ${{ matrix.julia-version == 'lts' && 'false' || 'auto' }}
         env:
           JULIA_NUM_THREADS: "2"
 
