@@ -1,6 +1,6 @@
 name = "Surfacelets"
 uuid = "95825f30-efdc-42b9-a966-c8a9be6f2254"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Tamás Hakkel"]
 
 [workspace]
